@@ -217,8 +217,8 @@ body { position: relative; }
             <option value="deezer">Deezer</option>
           </select>
         </div>
-        <div class="music-provider-note" id="musicProviderNote">Каталог загружается через YouTube Data API. Добавь свой API-ключ Google Cloud.</div>
-        <div class="music-api-config" style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0">
+        <div class="music-provider-note" id="musicProviderNote">Каталог загружается автоматически через встроенный YouTube Data API.</div>
+        <div class="music-api-config" style="display:none!important" aria-hidden="true">
           <input id="youtubeApiKey" type="password" autocomplete="off" placeholder="YouTube Data API v3 key" aria-label="YouTube API key" style="flex:1;min-width:150px;background:#0b1726;color:#eef6ff;border:1px solid rgba(130,170,215,.25);border-radius:9px;padding:9px;font-size:11px" />
           <button id="saveYoutubeKey" type="button" class="service-mini-btn">Сохранить ключ</button>
         </div>
@@ -400,7 +400,7 @@ function openMusicService(track,serviceKey=ui.musicSource.value){
   ui.musicProviderNote.textContent=`Открыт поиск «${track?.title||query}» в ${service.label}.`;
 }
 async function searchYouTubeApi(query,limit=24){
-  if(!youtubeApiKey)throw new Error('Добавь YouTube Data API v3 key в поле выше.');
+  if(!youtubeApiKey)throw new Error('YouTube API key не настроен в этой сборке.');
   const url=new URL('https://www.googleapis.com/youtube/v3/search');
   url.search=new URLSearchParams({part:'snippet',q:query,type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:String(limit),order:'relevance',safeSearch:'strict',key:youtubeApiKey}).toString();
   const response=await fetch(url);
@@ -424,7 +424,7 @@ async function loadPlaylist(country){
     tracks=[];ui.playlist.innerHTML='';
     const msg=document.createElement('div');msg.className='empty-playlist';msg.textContent=e.message;
     ui.playlist.append(msg);
-    ui.musicProviderNote.textContent='Для поиска каталога нужен ключ YouTube Data API v3. Он сохраняется только в этом браузере.';
+    ui.musicProviderNote.textContent='Не удалось загрузить каталог через YouTube API. Проверь подключение и ограничения API-ключа.';
   }
 }
 function renderPlaylist(){

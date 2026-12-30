@@ -356,10 +356,25 @@ function addCrimeaUkrainianOverlay(crimeaGeo){
 function searchCountry(code){if(!code)return null;return countryByIso.get(code)||countries.find(c=>c.info?.cca2===code)||null}
 function getMusicQuery(country){
   const iso=country?.info?.cca2||'';
-  if(iso==='UA')return {term:'українські новорічні хіти'};
+  const name=displayName(country||{});
   const lang=chooseLanguage(country);
-  const terms={ru:'новогодние хиты песни',uk:'українські новорічні пісні',fr:'chansons nouvel an',es:'canciones año nuevo',de:'Silvester Hits',pt:'músicas ano novo',it:'canzoni capodanno',ja:'お正月 音楽 新年',zh:'新年歌曲',ar:'أغاني رأس السنة',nl:'nieuwjaar hits',pl:'piosenki noworoczne',tr:'yılbaşı şarkıları',ko:'새해 음악',hi:'नए साल के गाने',en:'New Year party hits'};
-  return {term:terms[lang]||'New Year hits party songs'};
+  const terms={ru:'новогодние хиты песни',uk:'новорічні хіти пісні',fr:'chansons nouvel an',es:'canciones año nuevo',de:'Silvester Hits',pt:'músicas ano novo',it:'canzoni capodanno',ja:'お正月 音楽 新年',zh:'新年歌曲',ar:'أغاني رأس السنة',nl:'nieuwjaar hits',pl:'piosenki noworoczne',tr:'yılbaşı şarkıları',ko:'새해 음악',hi:'नए साल के गाने',en:'New Year party hits'};
+  const local=iso==='UA'?'українські новорічні хіти':(terms[lang]||terms.en);
+  return {term:`${name} ${local}`};
+}
+// Deezer's public API does not consistently send CORS headers. JSONP avoids
+// the browser CORS failure and returns catalogue metadata only (never audio).
+function deezerSearchJsonp(query,limit=24){
+  return new Promise((resolve,reject)=>{
+    const callback='__nywDeezer_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>finish(new Error('Music catalogue timeout')),12000);
+    function finish(err,data){clearTimeout(timer);delete window[callback];script.remove();err?reject(err):resolve(data);}
+    window[callback]=data=>finish(null,data);
+    script.onerror=()=>finish(new Error('Music catalogue unavailable'));
+    script.src=`https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=${limit}&output=jsonp&callback=${callback}`;
+    document.head.appendChild(script);
+  });
 }
 const MUSIC_SERVICES={
   youtube:{label:'YouTube',url:q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`},
@@ -386,11 +401,9 @@ async function loadPlaylist(country){
   ui.playlistDesc.textContent=`${displayName(country)} · ${country.capital||'—'} · ${country.zone}`;
   const q=getMusicQuery(country);
   try{
-    // Deezer is used only as a public catalogue for titles/artists. Playback is always delegated to the service selected above.
-    const url=`https://api.deezer.com/search/track?q=${encodeURIComponent(q.term)}&limit=24`;
-    const r=await fetch(url,{headers:{'Accept':'application/json'}});
-    if(!r.ok)throw new Error(`Music catalogue HTTP ${r.status}`);
-    const data=await r.json();
+    // Fetch the catalogue via JSONP because Deezer's endpoint often blocks browser CORS.
+    // Only titles, artists and cover art are used; playback opens the chosen service.
+    const data=await deezerSearchJsonp(q.term,24);
     if(req!==playlistRequest)return;
     tracks=(data.data||[]).filter(x=>x.title&&x.artist?.name).map(x=>({title:x.title,artist:x.artist.name,art:x.album?.cover_medium||x.album?.cover||''}));
     if(tracks.length){renderPlaylist();ui.musicProviderNote.textContent=`Каталог треков загружен. Выбранный сервис: ${selectedMusicService().label}. Нажми на песню, чтобы найти полную версию.`;}
@@ -406,10 +419,10 @@ function renderMusicSearchFallback(country,query){
   ui.playlist.innerHTML='';
   const card=document.createElement('div');card.className='music-search-fallback';
   const title=document.createElement('b');title.textContent=`Музыка: ${displayName(country)}`;
-  const desc=document.createElement('div');desc.textContent='Каталог песен сейчас недоступен, но поиск музыки по стране работает напрямую в музыкальных сервисах.';
-  const btn=document.createElement('button');btn.type='button';btn.className='listen-btn';btn.textContent=currentLang==='uk'?`Відкрити ${selectedMusicService().label}`:currentLang==='en'?`Open ${selectedMusicService().label}`:`Открыть ${selectedMusicService().label}`;
-  btn.addEventListener('click',()=>openMusicService(null));
-  card.append(title,desc,btn);ui.playlist.append(card);
+  const desc=document.createElement('div');desc.textContent=`Каталог временно недоступен. Поиск для этой страны: «${query}». Можно открыть его в любом сервисе:`;
+  const buttons=document.createElement('div');buttons.className='track-actions';
+  Object.entries(MUSIC_SERVICES).forEach(([key,service])=>{const btn=document.createElement('button');btn.type='button';btn.className='listen-btn';btn.textContent=service.label;btn.addEventListener('click',()=>openMusicService(null,key));buttons.append(btn);});
+  card.append(title,desc,buttons);ui.playlist.append(card);
 }
 function renderPlaylist(){
   ui.playlist.innerHTML='';

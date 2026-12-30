@@ -50,109 +50,7 @@
 
 </style>
 
-<style id="document-scroll-fix">
-/* Let the document itself scroll. Avoid trapping the page inside fixed-height flex/grid areas. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-}
-body { position: relative; }
-/* Vertical swipes can scroll the page even when they begin above the map. */
-#map { touch-action: pan-y; }
-.app {
-  height: auto !important;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-bottom: max(18px, env(safe-area-inset-bottom)) !important;
-}
-.main {
-  flex: 0 0 auto !important;
-  min-height: clamp(520px, calc(100svh - 135px), 780px) !important;
-}
-.sidebar {
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-  overscroll-behavior: auto;
-}
-.playlist {
-  max-height: 340px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
-}
-.results, .multi-zone-list {
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-}
 
-/* On phones and narrow windows the map and information panels stack vertically. */
-@media (max-width: 760px) {
-  html, body {
-    height: auto !important;
-    min-height: 100% !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  .app {
-    height: auto !important;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
-  }
-  .main {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    flex-direction: column !important;
-    min-height: 0 !important;
-    height: auto !important;
-  }
-  .map-shell {
-    flex: 0 0 auto !important;
-    height: 56vh !important;
-    height: 56svh !important;
-    min-height: 300px !important;
-    max-height: 560px !important;
-  }
-  .sidebar {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    flex-direction: column !important;
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  .playlist-panel { flex: 0 0 auto !important; min-height: 0; }
-  .playlist { max-height: 340px; }
-}
-
-/* Landscape phones previously got a nested, independently scrolling sidebar. */
-@media (orientation: landscape) and (max-width: 900px) {
-  .main {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: 0 !important;
-    height: auto !important;
-  }
-  .map-shell {
-    height: 62svh !important;
-    min-height: 250px !important;
-    max-height: 520px !important;
-  }
-  .sidebar {
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-}
-</style>
 
 </head>
 <body>
@@ -352,7 +250,7 @@ function buildCountryObjects(geo,capitals,infos){const capitalMap=new Map();for(
   // Keep country and territory shapes even when a separate capital database has no entry.
   countries.sort((a,b)=>a.name.localeCompare(b.name));
 }
-function setupMap(){map=L.map('map',{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1.7,maxZoom:9,preferCanvas:true}).setView([19,6],2);L.tileLayer('https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · &copy; <a href="https://carto.com/attributions/">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(map);midnightLayer=L.polyline([[-80,0],[80,0]],{color:'#409cff',weight:3,opacity:0,className:'midnight-line',interactive:false}).addTo(map)}
+function setupMap(){map=L.map('map',{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1.7,maxZoom:9,preferCanvas:true}).setView([19,6],2);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · &copy; <a href="https://carto.com/attributions/">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(map);midnightLayer=L.polyline([[-80,0],[80,0]],{color:'#409cff',weight:3,opacity:0,className:'midnight-line',interactive:false}).addTo(map)}
 function addMapData(geo){geoLayer=L.geoJSON(geo,{style:styleFor,onEachFeature:(feature,layer)=>{const iso=isoForFeature(feature.properties);const c=countryFeatureByIso.get(iso);if(c){layer.on({click:()=>selectCountry(c,true),mouseover:e=>{if(!selected||selected.iso!==iso)e.target.setStyle({weight:1.5,color:'#d7eaff',fillOpacity:.52})},mouseout:e=>{if(!selected||selected.iso!==iso)e.target.setStyle(styleFor(feature))}});layer.bindTooltip(()=>displayName(c),{sticky:true,direction:'top'})}}}).addTo(map);
   capitalLayer=L.layerGroup();for(const c of countries){if(!c.isCapitalCoord||!c.coords||!Number.isFinite(c.coords[0])||!Number.isFinite(c.coords[1]))continue;const marker=L.circleMarker([c.coords[1],c.coords[0]],{radius:2.5,color:'#c0e1ff',weight:1,fillColor:'#53a9ff',fillOpacity:.96,opacity:.95});marker.bindTooltip(`${c.capital||displayName(c)} · ${displayName(c)}`,{direction:'top'});marker.on('click',()=>selectCountry(c,true));marker.addTo(capitalLayer);c.capitalMarker=marker}capitalLayer.addTo(map);}
 // Detailed 1:10m Natural Earth Crimea polygon. We use the geometry only and style it as Ukraine.

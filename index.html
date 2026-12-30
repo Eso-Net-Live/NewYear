@@ -217,7 +217,14 @@ body { position: relative; }
             <option value="deezer">Deezer</option>
           </select>
         </div>
-        <div class="music-provider-note" id="musicProviderNote">Выбери страну. Нажми «Слушать полностью» — откроется выбранный сервис с поиском этой песни.</div>
+        <div class="music-provider-note" id="musicProviderNote">Каталог загружается через YouTube Data API. Добавь свой API-ключ Google Cloud.</div>
+        <div class="music-api-config" style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0">
+          <input id="youtubeApiKey" type="password" autocomplete="off" placeholder="YouTube Data API v3 key" aria-label="YouTube API key" style="flex:1;min-width:150px;background:#0b1726;color:#eef6ff;border:1px solid rgba(130,170,215,.25);border-radius:9px;padding:9px;font-size:11px" />
+          <button id="saveYoutubeKey" type="button" class="service-mini-btn">Сохранить ключ</button>
+        </div>
+        <div id="youtubePlayerWrap" style="display:none;margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000">
+          <div id="youtubePlayer" style="aspect-ratio:16/9;width:100%"></div>
+        </div>
         <div class="playlist" id="playlist"><div class="empty-playlist">Сначала выбери страну на карте 🎆</div></div>
         <div class="footer-note" id="musicFootnote">Здесь нет коротких аудиопревью: воспроизведение идёт непосредственно через YouTube, YouTube Music, Spotify, SoundCloud или Deezer. Перемотка и время трека находятся в плеере выбранного сервиса. Полная версия зависит от наличия трека и правил самого сервиса.</div>
       </section>
@@ -362,20 +369,10 @@ function getMusicQuery(country){
   const local=iso==='UA'?'українські новорічні хіти':(terms[lang]||terms.en);
   return {term:`${name} ${local}`};
 }
-// Deezer's public API does not consistently send CORS headers. JSONP avoids
-// the browser CORS failure and returns catalogue metadata only (never audio).
-function deezerSearchJsonp(query,limit=24){
-  return new Promise((resolve,reject)=>{
-    const callback='__nywDeezer_'+Date.now()+'_'+Math.random().toString(36).slice(2);
-    const script=document.createElement('script');
-    const timer=setTimeout(()=>finish(new Error('Music catalogue timeout')),12000);
-    function finish(err,data){clearTimeout(timer);delete window[callback];script.remove();err?reject(err):resolve(data);}
-    window[callback]=data=>finish(null,data);
-    script.onerror=()=>finish(new Error('Music catalogue unavailable'));
-    script.src=`https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=${limit}&output=jsonp&callback=${callback}`;
-    document.head.appendChild(script);
-  });
-}
+// YouTube Data API v3: real searchable catalogue, then playback in the official iframe player.
+const DEFAULT_YOUTUBE_API_KEY = 'AIzaSyCcvuc23mbVXG5p5O7A8ZTjzxmXAo2m0S8';
+let youtubeApiKey = localStorage.getItem('nyw-youtube-api-key') || DEFAULT_YOUTUBE_API_KEY;
+let activeVideoId = '';
 const MUSIC_SERVICES={
   youtube:{label:'YouTube',url:q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`},
   youtubeMusic:{label:'YouTube Music',url:q=>`https://music.youtube.com/search?q=${encodeURIComponent(q)}`},
@@ -386,64 +383,63 @@ const MUSIC_SERVICES={
 function selectedMusicService(){return MUSIC_SERVICES[ui.musicSource.value]||MUSIC_SERVICES.youtube;}
 function listenLabel(service){return currentLang==='uk'?`▶ Слухати в ${service}`:currentLang==='en'?`▶ Listen on ${service}`:`▶ Слушать в ${service}`;}
 function musicSearchText(track){return track?`${track.title} ${track.artist}`:getMusicQuery(selected||{}).term;}
+function playYouTubeTrack(track){
+  if(!track?.videoId)return;
+  activeVideoId=track.videoId;
+  const wrap=$('youtubePlayerWrap');wrap.style.display='block';
+  $('youtubePlayer').innerHTML=`<iframe title="YouTube music player" width="100%" height="220" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(track.videoId)}?autoplay=1&rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;border:0"></iframe>`;
+  ui.musicProviderNote.textContent=`Сейчас воспроизводится: ${track.title} — ${track.artist}. Полная длительность и перемотка доступны в плеере YouTube.`;
+  document.querySelectorAll('.track-card').forEach(c=>c.classList.toggle('active',c.dataset.videoId===track.videoId));
+}
 function openMusicService(track,serviceKey=ui.musicSource.value){
   const service=MUSIC_SERVICES[serviceKey]||MUSIC_SERVICES.youtube;
+  if(serviceKey==='youtube'&&track?.videoId){playYouTubeTrack(track);return;}
   const query=musicSearchText(track);
-  const url=service.url(query);
-  const opened=window.open(url,'_blank','noopener,noreferrer');
+  const opened=window.open(service.url(query),'_blank','noopener,noreferrer');
   if(!opened){ui.musicProviderNote.textContent=`Разреши всплывающие окна, чтобы открыть ${service.label}.`;return;}
-  ui.musicProviderNote.textContent=`Открыт поиск «${track?.title||query}» в ${service.label}. Полную версию и перемотку контролирует сам сервис.`;
+  ui.musicProviderNote.textContent=`Открыт поиск «${track?.title||query}» в ${service.label}.`;
+}
+async function searchYouTubeApi(query,limit=24){
+  if(!youtubeApiKey)throw new Error('Добавь YouTube Data API v3 key в поле выше.');
+  const url=new URL('https://www.googleapis.com/youtube/v3/search');
+  url.search=new URLSearchParams({part:'snippet',q:query,type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:String(limit),order:'relevance',safeSearch:'strict',key:youtubeApiKey}).toString();
+  const response=await fetch(url);
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error?.message||`YouTube API error ${response.status}`);
+  return (data.items||[]).filter(x=>x.id?.videoId).map(x=>({videoId:x.id.videoId,title:x.snippet?.title||'Без названия',artist:x.snippet?.channelTitle||'YouTube',art:x.snippet?.thumbnails?.medium?.url||x.snippet?.thumbnails?.default?.url||''}));
 }
 async function loadPlaylist(country){
   if(!country)return;
   const req=++playlistRequest;
-  ui.playlist.innerHTML='<div class="empty-playlist">Ищем музыку… ✨</div>';
+  ui.playlist.innerHTML='<div class="empty-playlist">Ищем песни через YouTube API…</div>';
   ui.playlistDesc.textContent=`${displayName(country)} · ${country.capital||'—'} · ${country.zone}`;
   const q=getMusicQuery(country);
   try{
-    // Fetch the catalogue via JSONP because Deezer's endpoint often blocks browser CORS.
-    // Only titles, artists and cover art are used; playback opens the chosen service.
-    const data=await deezerSearchJsonp(q.term,24);
+    tracks=await searchYouTubeApi(`${q.term} full song official audio`,24);
     if(req!==playlistRequest)return;
-    tracks=(data.data||[]).filter(x=>x.title&&x.artist?.name).map(x=>({title:x.title,artist:x.artist.name,art:x.album?.cover_medium||x.album?.cover||''}));
-    if(tracks.length){renderPlaylist();ui.musicProviderNote.textContent=`Каталог треков загружен. Выбранный сервис: ${selectedMusicService().label}. Нажми на песню, чтобы найти полную версию.`;}
-    else renderMusicSearchFallback(country,q.term);
+    renderPlaylist();
+    ui.musicProviderNote.textContent=tracks.length?`YouTube API вернул ${tracks.length} результатов. Нажми на композицию для воспроизведения здесь.`:'По этому запросу ничего не найдено.';
   }catch(e){
     if(req!==playlistRequest)return;
-    console.warn('Каталог музыки недоступен:',e);
-    tracks=[];
-    renderMusicSearchFallback(country,q.term);
+    tracks=[];ui.playlist.innerHTML='';
+    const msg=document.createElement('div');msg.className='empty-playlist';msg.textContent=e.message;
+    ui.playlist.append(msg);
+    ui.musicProviderNote.textContent='Для поиска каталога нужен ключ YouTube Data API v3. Он сохраняется только в этом браузере.';
   }
-}
-function renderMusicSearchFallback(country,query){
-  ui.playlist.innerHTML='';
-  const card=document.createElement('div');card.className='music-search-fallback';
-  const title=document.createElement('b');title.textContent=`Музыка: ${displayName(country)}`;
-  const desc=document.createElement('div');desc.textContent=`Каталог временно недоступен. Поиск для этой страны: «${query}». Можно открыть его в любом сервисе:`;
-  const buttons=document.createElement('div');buttons.className='track-actions';
-  Object.entries(MUSIC_SERVICES).forEach(([key,service])=>{const btn=document.createElement('button');btn.type='button';btn.className='listen-btn';btn.textContent=service.label;btn.addEventListener('click',()=>openMusicService(null,key));buttons.append(btn);});
-  card.append(title,desc,buttons);ui.playlist.append(card);
 }
 function renderPlaylist(){
   ui.playlist.innerHTML='';
   tracks.slice(0,24).forEach(track=>{
-    const card=document.createElement('div');card.className='track-card';
-    card.title=`${track.title} — ${track.artist}. Открыть поиск полной версии в ${selectedMusicService().label}.`;
+    const card=document.createElement('div');card.className='track-card';card.dataset.videoId=track.videoId;
     const vinyl=document.createElement('div');vinyl.className='vinyl';
     if(track.art){const img=document.createElement('img');img.className='cover';img.alt='Обложка';img.loading='lazy';img.src=track.art;img.onerror=()=>{img.style.opacity='.15'};vinyl.append(img);}
     const name=document.createElement('div');name.className='track-name';name.textContent=track.title;
     const artist=document.createElement('div');artist.className='track-artist';artist.textContent=track.artist;
     const actions=document.createElement('div');actions.className='track-actions';
-    const fullBtn=document.createElement('button');fullBtn.type='button';fullBtn.className='listen-btn';fullBtn.textContent=listenLabel(selectedMusicService().label);
-    fullBtn.addEventListener('click',e=>{e.stopPropagation();openMusicService(track)});
-    const ytBtn=document.createElement('button');ytBtn.type='button';ytBtn.className='service-mini-btn';ytBtn.textContent='YouTube';
-    ytBtn.addEventListener('click',e=>{e.stopPropagation();openMusicService(track,'youtube')});
-    const spBtn=document.createElement('button');spBtn.type='button';spBtn.className='service-mini-btn';spBtn.textContent='Spotify';
-    spBtn.addEventListener('click',e=>{e.stopPropagation();openMusicService(track,'spotify')});
-    actions.append(fullBtn,ytBtn,spBtn);
-    card.append(vinyl,name,artist,actions);
-    card.addEventListener('click',()=>openMusicService(track));
-    ui.playlist.append(card);
+    const playBtn=document.createElement('button');playBtn.type='button';playBtn.className='listen-btn';playBtn.textContent='▶ Играть';playBtn.addEventListener('click',e=>{e.stopPropagation();playYouTubeTrack(track)});
+    const spotifyBtn=document.createElement('button');spotifyBtn.type='button';spotifyBtn.className='service-mini-btn';spotifyBtn.textContent='Spotify';spotifyBtn.addEventListener('click',e=>{e.stopPropagation();openMusicService(track,'spotify')});
+    actions.append(playBtn,spotifyBtn);card.append(vinyl,name,artist,actions);
+    card.addEventListener('click',()=>playYouTubeTrack(track));ui.playlist.append(card);
   });
   if(!tracks.length)ui.playlist.innerHTML='<div class="empty-playlist">Выбери страну, чтобы подобрать музыку 🎆</div>';
 }
@@ -455,6 +451,8 @@ function initEvents(){
   $('resetViewBtn').addEventListener('click',()=>map.flyTo([19,6],2,{duration:1}));
   $('homeViewBtn').addEventListener('click',()=>{const c=countryByIso.get(homeIso);if(c)selectCountry(c,true)});
   $('refreshMusicBtn').addEventListener('click',()=>selected&&loadPlaylist(selected));
+  $('youtubeApiKey').value=youtubeApiKey;
+  $('saveYoutubeKey').addEventListener('click',()=>{youtubeApiKey=$('youtubeApiKey').value.trim();localStorage.setItem('nyw-youtube-api-key',youtubeApiKey);ui.musicProviderNote.textContent=youtubeApiKey?'Ключ сохранён в этом браузере. Обнови каталог.':'Ключ очищен.';if(selected&&youtubeApiKey)loadPlaylist(selected);});
   const savedSource=localStorage.getItem('nyw-music-source');
   if(savedSource&&MUSIC_SERVICES[savedSource])ui.musicSource.value=savedSource;
   ui.musicSource.addEventListener('change',()=>{

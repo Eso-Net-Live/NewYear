@@ -219,11 +219,12 @@ function buildCountryObjects(geo,capitals,infos){const capitalMap=new Map();for(
   // Keep country and territory shapes even when a separate capital database has no entry.
   countries.sort((a,b)=>a.name.localeCompare(b.name));
 }
+const CARTO_KEY = 'cb1_4p71_2_6ca2dbcaa7e0587359a2121e';
+
 function setupMap(){
   map=L.map('map',{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1.7,maxZoom:9,preferCanvas:true}).setView([19,6],2);
-  // Public CARTO raster tiles do not require an API key. The previously embedded
-  // key was not used by this endpoint and could trigger a misleading key warning.
-  const carto=L.tileLayer('https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+  // CARTO Basemaps require the API key as the ?key= query parameter on tile URLs.
+  const carto=L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_KEY)}`,{
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · &copy; <a href="https://carto.com/attributions/">CARTO</a>',
     maxZoom:19,subdomains:'abcd',crossOrigin:true
   }).addTo(map);

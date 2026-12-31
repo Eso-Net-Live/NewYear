@@ -13,11 +13,11 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,rgba(36,106,190,.16),transparent 42%),radial-gradient(ellipse at 90% 80%,rgba(121,59,186,.12),transparent 38%);z-index:0}
 .app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:14px 16px 16px;gap:12px}.topbar{display:flex;align-items:center;gap:14px;min-height:62px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;min-width:245px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#134e81,#7c3aed 75%,#f59e0b);box-shadow:0 0 28px rgba(80,130,255,.3)}.brand h1{font-size:18px;letter-spacing:.08em;margin:0;font-weight:850}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.19em;margin-top:3px}.top-center{flex:1;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:rgba(10,22,37,.76);border-radius:13px;padding:8px 13px;min-width:105px}.stat .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.stat .value{font-weight:800;font-size:17px;margin-top:2px;font-variant-numeric:tabular-nums}.utc-clock{border:1px solid var(--line);background:rgba(10,22,37,.76);border-radius:13px;padding:8px 13px;text-align:right;min-width:145px}.utc-clock .value{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.utc-clock small{font-size:10px;color:var(--muted);letter-spacing:.12em}
 .main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px}.map-shell{position:relative;min-height:0;border:1px solid rgba(120,160,210,.2);border-radius:20px;overflow:hidden;background:#091321;box-shadow:var(--shadow)}#map{position:absolute;inset:0;background:#07111e}.map-vignette{position:absolute;inset:0;pointer-events:none;z-index:400;box-shadow:inset 0 0 70px rgba(1,7,16,.38)}.map-top{position:absolute;z-index:500;top:13px;left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}.search-box{pointer-events:auto;width:min(360px,52vw);position:relative}.search-box input{width:100%;border:1px solid rgba(135,174,220,.26);background:rgba(5,15,28,.9);color:var(--text);border-radius:13px;padding:12px 14px 12px 40px;outline:none;font-size:13px;box-shadow:0 8px 25px rgba(0,0,0,.24)}.search-box input:focus{border-color:#65aaff;box-shadow:0 0 0 3px rgba(83,169,255,.12)}.search-icon{position:absolute;left:14px;top:11px;color:#8daecc}.results{position:absolute;top:48px;left:0;right:0;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:13px;background:#0b1829;box-shadow:var(--shadow);display:none}.results.show{display:block}.result{padding:10px 13px;display:flex;justify-content:space-between;gap:12px;font-size:12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}.result:hover{background:rgba(83,169,255,.12)}.result small{color:var(--muted)}.map-actions{display:flex;gap:7px;pointer-events:auto}.map-btn{border:1px solid var(--line);color:#d8e9fb;background:rgba(5,15,28,.88);border-radius:11px;padding:10px 12px;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.18)}.map-btn:hover{border-color:rgba(98,170,255,.6);background:#10233b}.legend{position:absolute;z-index:500;left:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;background:rgba(5,14,26,.9);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow);max-width:calc(100% - 28px)}.legend-item{display:flex;align-items:center;gap:6px;font-size:10px;color:#c8d7e8;white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 9px currentColor}.dot.red{background:var(--red);color:var(--red)}.dot.green{background:var(--green);color:var(--green)}.dot.yellow{background:var(--yellow);color:var(--yellow)}.dot.blue{background:var(--blue);color:var(--blue)}.dot.midnight{width:15px;height:3px;border-radius:4px;background:#3e95ff;color:#3e95ff}
-.sidebar{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.panel-head h2,.panel h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#9eb8d6;margin:0;font-weight:800}.eyebrow{font-size:9px;color:#7d94af;letter-spacing:.17em;text-transform:uppercase}.country-title{font-size:22px;line-height:1.1;font-weight:850;margin:7px 0 4px;letter-spacing:-.03em}.capital{font-size:12px;color:#a9bfd8}.country-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{font-size:10px;color:#c6d8ec;border:1px solid rgba(150,185,220,.19);background:rgba(255,255,255,.035);border-radius:99px;padding:6px 9px}.time-card{margin-top:13px;padding:12px;border-radius:13px;background:linear-gradient(135deg,rgba(23,52,80,.62),rgba(20,30,50,.62));border:1px solid rgba(105,158,210,.18)}.time-label{font-size:10px;color:#9fb4cd;letter-spacing:.1em;text-transform:uppercase}.big-time{font-size:24px;font-weight:850;letter-spacing:.025em;font-variant-numeric:tabular-nums;margin:5px 0}.countdown{font-size:19px;font-weight:800;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:.04em}.status-line{display:flex;align-items:center;gap:7px;font-size:11px;color:#b8c9dc;margin-top:8px}.status-bullet{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px currentColor}.status-bullet.green{background:var(--green)}.status-bullet.yellow{background:var(--yellow)}.primary-btn{width:100%;border:0;border-radius:12px;margin-top:12px;padding:12px;background:linear-gradient(110deg,#2666c6,#7c49c8);color:white;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 7px 22px rgba(63,105,210,.24)}.primary-btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.primary-btn:disabled{opacity:.65;cursor:default;transform:none}.small-note{font-size:10px;color:#728ba8;line-height:1.45;margin-top:9px}.home-flag{font-size:11px;color:#97b5d6;margin-top:8px}.playlist-panel{flex:1;min-height:210px;display:flex;flex-direction:column}.playlist-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.playlist-head button{background:transparent;border:1px solid var(--line);border-radius:9px;color:#b9cde4;font-size:10px;padding:6px 9px;cursor:pointer}.playlist-desc{font-size:10px;color:#8198b3;margin:7px 0 10px}.playlist{overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:2px 3px 5px}.track-card{min-width:0;text-align:center;cursor:pointer;border-radius:12px;padding:7px 5px 8px;border:1px solid transparent;transition:.2s}.track-card:hover{background:rgba(255,255,255,.045);border-color:rgba(133,177,225,.16)}.track-card.active{background:rgba(65,125,205,.12);border-color:rgba(93,164,255,.42)}.vinyl{width:min(100%,78px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:repeating-radial-gradient(circle,#171b24 0 2px,#080b11 3px 5px,#1b2029 6px 7px);box-shadow:0 5px 16px rgba(0,0,0,.45),inset 0 0 0 1px #343944;display:grid;place-items:center}.vinyl:before{content:"";position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(255,255,255,.06) 6px 7px)}.cover{width:47%;height:47%;border-radius:50%;object-fit:cover;border:2px solid #05080d;z-index:1}.vinyl:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#dce7f7;z-index:2;box-shadow:0 0 3px #fff}.track-card.active .vinyl{animation:spin 3s linear infinite;box-shadow:0 0 19px rgba(83,169,255,.33),0 5px 16px rgba(0,0,0,.45)}.track-card.paused .vinyl{animation-play-state:paused}@keyframes spin{to{transform:rotate(360deg)}}.track-name{font-size:9px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}.track-artist{font-size:9px;color:#8097b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.empty-playlist{grid-column:1/-1;text-align:center;color:#8aa2bd;font-size:11px;padding:20px 6px}.footer-note{font-size:9px;color:#657d99;line-height:1.45;margin-top:10px}.audio-player-head{height:25px;padding:6px 10px 0;color:#9eb8d6;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.audio-player-wrap iframe{display:block;width:100%;height:92px;border:0}.playlist-panel{overflow:hidden}.playlist{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#345475 transparent}
+.sidebar{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding-right:2px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.panel-head h2,.panel h3{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#9eb8d6;margin:0;font-weight:800}.eyebrow{font-size:9px;color:#7d94af;letter-spacing:.17em;text-transform:uppercase}.country-title{font-size:22px;line-height:1.1;font-weight:850;margin:7px 0 4px;letter-spacing:-.03em}.capital{font-size:12px;color:#a9bfd8}.country-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{font-size:10px;color:#c6d8ec;border:1px solid rgba(150,185,220,.19);background:rgba(255,255,255,.035);border-radius:99px;padding:6px 9px}.time-card{margin-top:13px;padding:12px;border-radius:13px;background:linear-gradient(135deg,rgba(23,52,80,.62),rgba(20,30,50,.62));border:1px solid rgba(105,158,210,.18)}.time-label{font-size:10px;color:#9fb4cd;letter-spacing:.1em;text-transform:uppercase}.big-time{font-size:24px;font-weight:850;letter-spacing:.025em;font-variant-numeric:tabular-nums;margin:5px 0}.countdown{font-size:19px;font-weight:800;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:.04em}.status-line{display:flex;align-items:center;gap:7px;font-size:11px;color:#b8c9dc;margin-top:8px}.status-bullet{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px currentColor}.status-bullet.green{background:var(--green)}.status-bullet.yellow{background:var(--yellow)}.primary-btn{width:100%;border:0;border-radius:12px;margin-top:12px;padding:12px;background:linear-gradient(110deg,#2666c6,#7c49c8);color:white;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 7px 22px rgba(63,105,210,.24)}.primary-btn:hover{filter:brightness(1.13);transform:translateY(-1px)}.primary-btn:disabled{opacity:.65;cursor:default;transform:none}.small-note{font-size:10px;color:#728ba8;line-height:1.45;margin-top:9px}.home-flag{font-size:11px;color:#97b5d6;margin-top:8px}
 .loading{position:absolute;inset:0;z-index:1500;display:grid;place-items:center;background:rgba(5,11,20,.96);transition:opacity .4s}.loading.hidden{opacity:0;pointer-events:none}.loading-card{text-align:center;width:min(320px,85vw);padding:28px;border-radius:18px;border:1px solid var(--line);background:#0c1a2b;box-shadow:var(--shadow)}.loader{width:38px;height:38px;border-radius:50%;border:3px solid rgba(123,167,220,.2);border-top-color:#67adff;animation:spin .9s linear infinite;margin:0 auto 15px}.loading-card b{font-size:14px}.loading-card p{font-size:11px;color:#91a8c3;line-height:1.5}.error{color:#ff9eae!important}.map-status{position:absolute;z-index:500;right:14px;bottom:14px;padding:7px 10px;background:rgba(5,14,26,.82);border:1px solid var(--line);border-radius:10px;color:#90a8c4;font-size:9px;pointer-events:none}.leaflet-container{font:inherit}.leaflet-control-attribution{background:rgba(4,10,18,.75)!important;color:#7f96b1!important;font-size:9px!important}.leaflet-control-attribution a{color:#91bfff!important}.leaflet-control-zoom a{background:#0c1a2b!important;color:#cfe1f6!important;border-color:#27405e!important}.leaflet-tooltip{background:#0a192b;color:#e8f3ff;border:1px solid #345475;border-radius:7px;box-shadow:0 6px 20px #0008;font-size:10px}.leaflet-tooltip:before{border-top-color:#345475}.midnight-line{filter:drop-shadow(0 0 6px #409cff) drop-shadow(0 0 13px #166fff)}.midnight-line path{stroke-dasharray:9 8!important}.country-glow{filter:drop-shadow(0 0 3px currentColor)}
 @media(max-width:980px){.main{grid-template-columns:minmax(0,1fr) 300px}.brand{min-width:205px}.top-center .stat:nth-child(3){display:none}}
-@media(max-width:760px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px;gap:9px}.topbar{flex-wrap:wrap;gap:8px}.brand{min-width:0;flex:1}.brand h1{font-size:15px}.logo{width:38px;height:38px}.top-center{order:3;flex-basis:100%;justify-content:stretch}.stat{flex:1;min-width:0;padding:7px 9px}.stat .value{font-size:14px}.utc-clock{min-width:105px;padding:7px 10px}.utc-clock .value{font-size:15px}.main{display:flex;flex-direction:column}.map-shell{height:62vh;min-height:420px;flex:none}.sidebar{overflow:visible;display:grid;grid-template-columns:1fr}.panel{padding:13px}.playlist{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none}.map-top{top:9px;left:9px;right:9px}.search-box{width:min(270px,60vw)}.map-btn{padding:9px}.legend{left:9px;bottom:9px;gap:6px;padding:8px}.legend-item{font-size:9px}.map-status{display:none}}
-@media(max-width:390px){.playlist{grid-template-columns:repeat(3,minmax(0,1fr))}.brand small{font-size:8px}.stat .label{font-size:8px}}
+@media(max-width:760px){html,body{overflow:auto}.app{height:auto;min-height:100%;padding:10px;gap:9px}.topbar{flex-wrap:wrap;gap:8px}.brand{min-width:0;flex:1}.brand h1{font-size:15px}.logo{width:38px;height:38px}.top-center{order:3;flex-basis:100%;justify-content:stretch}.stat{flex:1;min-width:0;padding:7px 9px}.stat .value{font-size:14px}.utc-clock{min-width:105px;padding:7px 10px}.utc-clock .value{font-size:15px}.main{display:flex;flex-direction:column}.map-shell{height:62vh;min-height:420px;flex:none}.sidebar{overflow:visible;display:grid;grid-template-columns:1fr}.panel{padding:13px}.map-top{top:9px;left:9px;right:9px}.search-box{width:min(270px,60vw)}.map-btn{padding:9px}.legend{left:9px;bottom:9px;gap:6px;padding:8px}.legend-item{font-size:9px}.map-status{display:none}}
+@media(max-width:390px){.brand small{font-size:8px}.stat .label{font-size:8px}}
 
 /* Feature additions: collapsible country panel, multi-zone countdowns, seek bar and mobile layout. */
 .country-panel-head{gap:8px}.country-head-actions{display:flex;align-items:center;gap:9px;min-width:0}.collapse-btn{border:1px solid var(--line);background:rgba(255,255,255,.045);color:#c7d9ed;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}.collapse-btn:hover{border-color:rgba(98,170,255,.55);background:rgba(83,169,255,.1)}
@@ -31,7 +31,7 @@
   .app{height:auto;min-height:100svh;padding:9px 9px 145px;gap:9px}
   .topbar{flex-wrap:wrap;gap:8px}.top-center{order:3;flex-basis:100%;display:flex}.top-center .stat{display:block!important}
   .main{display:flex;flex-direction:column;gap:10px;min-height:0}.map-shell{height:58svh;height:58dvh;min-height:320px;max-height:580px;flex:none;border-radius:15px}
-  .sidebar{display:flex;overflow:visible;padding-right:0}.panel{padding:12px;border-radius:14px}.playlist-panel{min-height:220px}.playlist{grid-template-columns:repeat(4,minmax(0,1fr));max-height:320px;overflow:auto}
+  .sidebar{display:flex;overflow:visible;padding-right:0}.panel{padding:12px;border-radius:14px}
   .map-top{top:8px;left:8px;right:8px;gap:7px}.search-box{width:min(58vw,330px)}.search-box input{padding-top:11px;padding-bottom:11px}.map-actions{gap:5px}.map-btn{padding:9px 8px;min-height:38px;font-size:10px}
   .legend{left:8px;bottom:8px;max-width:calc(100% - 16px);gap:6px;padding:7px 8px}.legend-item{font-size:9px}.country-title{font-size:21px}
   
@@ -41,13 +41,9 @@
 @media(max-width:480px){
   .app{padding-left:7px;padding-right:7px}.brand{flex:1 1 100%}.brand h1{font-size:14px}.utc-clock{margin-left:auto;position:absolute;right:8px;top:10px;min-width:92px}.topbar{padding-right:96px}.top-center{padding-right:0}.stat{padding:6px 7px}.stat .label{font-size:8px;letter-spacing:.04em}.stat .value{font-size:13px}
   .map-shell{height:56svh;height:56dvh;min-height:300px}.map-top{flex-direction:column;align-items:stretch}.search-box{width:100%}.map-actions{align-self:flex-end}.search-box input{font-size:12px}.country-panel-head h2{font-size:10px}.collapse-btn{padding:6px 7px;font-size:9px}
-  .playlist{grid-template-columns:repeat(3,minmax(0,1fr))}.map-status{display:none}.track-actions button{min-height:30px;font-size:9px}
+  .map-status{display:none}
 }
 @media(orientation:landscape) and (max-width:900px){.app{padding-bottom:120px}.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,38%);align-items:stretch}.map-shell{height:calc(100svh - 130px);min-height:260px;max-height:none}.sidebar{max-height:calc(100svh - 130px);overflow:auto}.topbar{min-height:48px}}
-
-
-.music-source-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 6px;color:#a8bfd8;font-size:10px;font-weight:700}.music-source-bar select{min-width:145px;max-width:100%;border:1px solid rgba(130,170,215,.28);border-radius:9px;background:#0b1a2c;color:#edf6ff;padding:8px 10px;font:inherit;outline:none}.music-source-bar select:focus{border-color:#65aaff;box-shadow:0 0 0 3px rgba(83,169,255,.12)}.music-provider-note{font-size:10px;line-height:1.45;color:#8da8c5;margin:5px 0 9px;padding:8px 10px;border:1px solid rgba(130,170,215,.14);border-radius:10px;background:rgba(255,255,255,.025)}.track-card{cursor:pointer}.track-actions{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:8px}.track-actions button{border:1px solid rgba(130,170,215,.24);background:rgba(255,255,255,.045);color:#cde0f4;border-radius:7px;padding:6px 7px;font-size:9px;font-weight:750;cursor:pointer}.track-actions .listen-btn{width:100%;color:#fff;background:linear-gradient(110deg,#2164c5,#6546b6);border:0;padding:8px 7px}.track-actions .service-mini-btn{font-size:8px;color:#9eb7d2}.music-search-fallback{grid-column:1/-1;display:grid;gap:8px;text-align:center;padding:18px 12px;border:1px solid rgba(130,170,215,.18);border-radius:12px;color:#a8bfd8;font-size:11px;line-height:1.45}.music-search-fallback b{color:#eef6ff}.music-search-fallback .listen-btn{justify-self:center;border:0;border-radius:9px;padding:9px 14px;background:#245fb5;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
-
 </style>
 
 
@@ -102,31 +98,7 @@
           <div class="small-note" id="countryFootnote">Подсветка обновляется автоматически каждую секунду.</div>
         </div>
       </section>
-      <section class="panel playlist-panel">
-        <div class="playlist-head"><h3 id="playlistTitle">Новогодний плейлист</h3><button id="refreshMusicBtn">↻ Обновить</button></div>
-        <div class="playlist-desc" id="playlistDesc">Выбери страну — подберём музыку к её Новому году.</div>
-        <div class="music-source-bar">
-          <label id="musicSourceLabel" for="musicSource">Слушать полные версии в:</label>
-          <select id="musicSource" aria-label="Музыкальный сервис">
-            <option value="youtube">YouTube</option>
-            <option value="youtubeMusic">YouTube Music</option>
-            <option value="spotify">Spotify</option>
-            <option value="soundcloud">SoundCloud</option>
-            <option value="deezer">Deezer</option>
-          </select>
-        </div>
-        <div class="music-provider-note" id="musicProviderNote">Каталог загружается автоматически через встроенный YouTube Data API.</div>
-        <div class="music-api-config" style="display:none!important" aria-hidden="true">
-          <input id="youtubeApiKey" type="password" autocomplete="off" placeholder="YouTube Data API v3 key" aria-label="YouTube API key" style="flex:1;min-width:150px;background:#0b1726;color:#eef6ff;border:1px solid rgba(130,170,215,.25);border-radius:9px;padding:9px;font-size:11px" />
-          <button id="saveYoutubeKey" type="button" class="service-mini-btn">Сохранить ключ</button>
-        </div>
-        <div id="youtubePlayerWrap" class="audio-player-wrap" style="display:none;margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#101f32,#08111d)">
-          <div class="audio-player-head">♫ <span id="audioTrackLabel">Сейчас играет</span></div><div id="youtubePlayer" style="height:92px;width:100%"></div>
-        </div>
-        <div class="playlist" id="playlist"><div class="empty-playlist">Сначала выбери страну на карте 🎆</div></div>
-        <div class="footer-note" id="musicFootnote">Здесь нет коротких аудиопревью: воспроизведение идёт непосредственно через YouTube, YouTube Music, Spotify, SoundCloud или Deezer. Перемотка и время трека находятся в плеере выбранного сервиса. Полная версия зависит от наличия трека и правил самого сервиса.</div>
-      </section>
-    </aside>
+</aside>
   </main>
 </div>
 <div class="loading" id="loading"><div class="loading-card"><div class="loader"></div><b>Загружаем карту мира</b><p id="loadingText">Загружаем границы стран, столицы и часовые зоны…</p></div></div>
@@ -134,7 +106,6 @@
 <script type="module">
 import tzLookup from 'https://esm.sh/@photostructure/tz-lookup@11.8.0';
 
-const CARTO_KEY = 'cb1_4p71_2_6ca2dbcaa7e0587359a2121e';
 const GEO_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson';
 const CRIMEA_GEO_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_disputed_areas.geojson';
 const CAPITALS_URL = 'https://raw.githubusercontent.com/Stefie/geojson-world/master/capitals.geojson';
@@ -156,8 +127,7 @@ const $ = id => document.getElementById(id);
 const ui = {
   greenCount:$('greenCount'), yellowCount:$('yellowCount'), redCount:$('redCount'), utcClock:$('utcClock'), utcDate:$('utcDate'),
   search:$('countrySearch'), results:$('searchResults'), status:$('mapStatus'), loading:$('loading'), loadingText:$('loadingText'),
-  countryName:$('countryName'), capitalName:$('capitalName'), countryCode:$('countryCode'), timezonePill:$('timezonePill'), offsetPill:$('offsetPill'), localClock:$('localClock'), countryCountdown:$('countryCountdown'), countryStatus:$('countryStatus'), statusBullet:$('statusBullet'), setHome:$('setHomeBtn'), homeCountryLabel:$('homeCountryLabel'), countryPanelTitle:$('countryPanelTitle'), countryFootnote:$('countryFootnote'), countryDetails:$('countryDetails'), countryCollapseBtn:$('countryCollapseBtn'), multiZoneToggle:$('multiZoneToggle'), multiZoneList:$('multiZoneList'),
-  playlist:$('playlist'), playlistDesc:$('playlistDesc'), musicSource:$('musicSource'), musicProviderNote:$('musicProviderNote'), musicFootnote:$('musicFootnote')
+  countryName:$('countryName'), capitalName:$('capitalName'), countryCode:$('countryCode'), timezonePill:$('timezonePill'), offsetPill:$('offsetPill'), localClock:$('localClock'), countryCountdown:$('countryCountdown'), countryStatus:$('countryStatus'), statusBullet:$('statusBullet'), setHome:$('setHomeBtn'), homeCountryLabel:$('homeCountryLabel'), countryPanelTitle:$('countryPanelTitle'), countryFootnote:$('countryFootnote'), countryDetails:$('countryDetails'), countryCollapseBtn:$('countryCollapseBtn'), multiZoneToggle:$('multiZoneToggle'), multiZoneList:$('multiZoneList')
 };
 const i18n = {
   ru:{my:'Моя страна',world:'Весь мир',search:'Найти страну…',selected:'Выбранная страна',choose:'Выбери страну',capital:'Столица',timezone:'Часовой пояс',local:'Местное время',until:'До Нового года',set:'☆ Установить как мою страну',isHome:'Это твоя страна',homeNone:'Моя страна не выбрана',red:'Новый год впереди',yellow:'Наступит в течение часа',green:'Новый год уже наступил',wait:'Ещё не наступил',soon:'Скоро Новый год!',arrived:'С Новым годом! 🎉',playlist:'Новогодний плейлист',desc:'Музыка для встречи Нового года',update:'Обновить',
@@ -182,7 +152,7 @@ const LANG_BY_ISO = {uk:'uk',rus:'ru',eng:'en',fra:'fr',spa:'es',deu:'de',por:'p
 const LANG_TEXT = {ru:'ru',uk:'uk',en:'en',fr:'fr',es:'es',de:'de',pt:'pt'};
 let map, geoLayer, capitalLayer, midnightLayer, crimeaLayer;
 let countries = [], countryByIso = new Map(), capitalByIso = new Map(), infoByIso = new Map(), selected = null, homeIso = localStorage.getItem('nyw-home-country') || null;
-let currentLang = 'ru', tracks = [], playlistRequest = 0, lastStyleUpdate = 0;
+let currentLang = 'ru', lastStyleUpdate = 0;
 let multiZonesEnabled = localStorage.getItem('nyw-multi-zones') === '1';
 const countryFeatureByIso = new Map();
 
@@ -232,9 +202,8 @@ function selectCountry(country,zoom=true){if(!country)return;selected=country;co
   if(crimeaLayer){crimeaLayer.setStyle({color:'#ffd84d',weight:country.iso==='UKR'?2.8:1.9,opacity:1,fillColor:statusColor(getCountryClock(countryByIso.get('UKR')||country).state),fillOpacity:.62});crimeaLayer.bringToFront()}
   if(zoom&&country.coords){const lat=country.coords[1],lon=country.coords[0];map.flyTo([lat,lon],Math.max(map.getZoom(),4.2),{duration:1.15});if(country.capitalMarker)country.capitalMarker.openTooltip()} 
   if(!home&&homeIso)ui.homeCountryLabel.textContent=`★ ${t('homeNone')}: ${displayName(countryByIso.get(homeIso))||homeIso}`;
-  loadPlaylist(country);
 }
-function applyLanguage(lang){currentLang=i18n[lang]?lang:'en';document.documentElement.lang=currentLang;ui.search.placeholder=t('search');$('homeViewBtn').textContent='⌂ '+t('my');$('resetViewBtn').textContent='◎ '+t('world');$('countryPanelTitle').textContent=t('selected');$('multiZoneToggleText').textContent=t('multiToggle');$('countryCollapseBtn').textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse');$('musicSourceLabel').textContent=currentLang==='uk'?'Слухати повні версії в:':currentLang==='en'?'Play full versions in:':'Слушать полные версии в:';$('playlistTitle').textContent=t('playlist');$('refreshMusicBtn').textContent='↻ '+t('update');$('localTimeLabel').textContent=t('local');$('untilLabel').textContent=t('until');$('legRed').textContent=t('red');$('legYellow').textContent='≤ 1h';$('legGreen').textContent=t('green');$('legBlue').textContent='🔵 '+t('capital');$('legLine').textContent='🟦 00:00';$('lblGreen').textContent=t('green');$('lblYellow').textContent=t('yellow');$('lblRed').textContent=t('red');ui.musicProviderNote.textContent=currentLang==='uk'?'Обери пісню, щоб відкрити її повну версію у вибраному сервісі.':currentLang==='en'?'Choose a track to open its full version in the selected service.':'Выбери песню, чтобы открыть её полную версию в выбранном сервисе.';if(ui.musicFootnote){ui.musicFootnote.textContent=currentLang==='uk'?'Повні пісні запускаються через YouTube, YouTube Music, Spotify, SoundCloud або Deezer. Перемотування й час треку показує сам сервіс.':currentLang==='en'?'Full tracks open in YouTube, YouTube Music, Spotify, SoundCloud or Deezer. The chosen service controls playback, seeking and track time.':'Полные песни запускаются через YouTube, YouTube Music, Spotify, SoundCloud или Deezer. Перемотку и время трека показывает сам сервис.';}if(selected){ui.countryName.textContent=displayName(selected);ui.capitalName.textContent=`${t('capital')}: ${selected.capital||'—'}`;ui.timezonePill.textContent=`${t('timezone')}: ${selected.zone||'Etc/UTC'}`;ui.setHome.textContent=homeIso===selected.iso?t('isHome'):t('set');ui.setHome.disabled=homeIso===selected.iso;}if(homeIso)ui.homeCountryLabel.textContent=`★ ${displayName(countryByIso.get(homeIso))||homeIso}`;else ui.homeCountryLabel.textContent=t('homeNone')}
+function applyLanguage(lang){currentLang=i18n[lang]?lang:'en';document.documentElement.lang=currentLang;ui.search.placeholder=t('search');$('homeViewBtn').textContent='⌂ '+t('my');$('resetViewBtn').textContent='◎ '+t('world');$('countryPanelTitle').textContent=t('selected');$('multiZoneToggleText').textContent=t('multiToggle');$('countryCollapseBtn').textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse');if(selected){ui.countryName.textContent=displayName(selected);ui.capitalName.textContent=`${t('capital')}: ${selected.capital||'—'}`;ui.timezonePill.textContent=`${t('timezone')}: ${selected.zone||'Etc/UTC'}`;ui.setHome.textContent=homeIso===selected.iso?t('isHome'):t('set');ui.setHome.disabled=homeIso===selected.iso;}if(homeIso)ui.homeCountryLabel.textContent=`★ ${displayName(countryByIso.get(homeIso))||homeIso}`;else ui.homeCountryLabel.textContent=t('homeNone')}
 function setHomeCountry(){if(!selected)return;homeIso=selected.iso;localStorage.setItem('nyw-home-country',homeIso);applyLanguage(chooseLanguage(selected));selectCountry(selected,false);}
 function showSearchResults(query){const q=normalize(query);ui.results.innerHTML='';if(!q){ui.results.classList.remove('show');return}const rawQuery=String(query||'').trim().toLocaleLowerCase();const isCrimeaQuery=(q==='crimea'||/^(крым|крим|кримський півострів|крымский полуостров)$/.test(rawQuery));const ukraine=countryByIso.get('UKR')||countries.find(c=>c.info?.cca2==='UA');const hits=(isCrimeaQuery&&ukraine?[ukraine,...countries.filter(c=>c!==ukraine&&normalize(c.name+' '+displayName(c)+' '+(c.info?.cca2||'')).includes(q))]:countries.filter(c=>normalize(c.name+' '+displayName(c)+' '+(c.info?.cca2||'')).includes(q))).slice(0,12);for(const c of hits){const el=document.createElement('div');el.className='result';const n=document.createElement('span');n.textContent=displayName(c);const z=document.createElement('small');z.textContent=c.zone||'';el.append(n,z);el.addEventListener('click',()=>{ui.results.classList.remove('show');ui.search.value=displayName(c);selectCountry(c,true)});ui.results.append(el)}ui.results.classList.toggle('show',hits.length>0)}
 function updateWorld(now=new Date(),styles=false){let green=0,yellow=0,red=0;for(const c of countries){const state=getCountryClock(c,now).state;if(state==='green')green++;else if(state==='yellow')yellow++;else red++}ui.greenCount.textContent=green;ui.yellowCount.textContent=yellow;ui.redCount.textContent=red;const utcParts=getParts(now,'Etc/UTC');ui.utcClock.textContent=formatLocal(utcParts);ui.utcDate.textContent=`${String(utcParts.day).padStart(2,'0')}.${String(utcParts.month).padStart(2,'0')}.${utcParts.year}`;if(selected){const c=getCountryClock(selected,now);ui.localClock.textContent=formatLocal(c.parts);ui.offsetPill.textContent=offsetString(c.offset);ui.countryCountdown.textContent=c.state==='green'?'00:00:00:00':formatCountdown(c.diff);ui.statusBullet.className='status-bullet '+c.state;ui.countryStatus.textContent=c.state==='green'?t('arrived'):c.state==='yellow'?t('soon'):t('wait')}
@@ -250,7 +219,25 @@ function buildCountryObjects(geo,capitals,infos){const capitalMap=new Map();for(
   // Keep country and territory shapes even when a separate capital database has no entry.
   countries.sort((a,b)=>a.name.localeCompare(b.name));
 }
-function setupMap(){map=L.map('map',{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1.7,maxZoom:9,preferCanvas:true}).setView([19,6],2);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · &copy; <a href="https://carto.com/attributions/">CARTO</a>',subdomains:'abcd',maxZoom:19}).addTo(map);midnightLayer=L.polyline([[-80,0],[80,0]],{color:'#409cff',weight:3,opacity:0,className:'midnight-line',interactive:false}).addTo(map)}
+function setupMap(){
+  map=L.map('map',{zoomControl:true,scrollWheelZoom:false,worldCopyJump:true,minZoom:1.7,maxZoom:9,preferCanvas:true}).setView([19,6],2);
+  // Public CARTO raster tiles do not require an API key. The previously embedded
+  // key was not used by this endpoint and could trigger a misleading key warning.
+  const carto=L.tileLayer('https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · &copy; <a href="https://carto.com/attributions/">CARTO</a>',
+    maxZoom:19,subdomains:'abcd',crossOrigin:true
+  }).addTo(map);
+  let fallbackStarted=false;
+  carto.on('tileerror',()=>{
+    if(fallbackStarted)return;fallbackStarted=true;
+    const fallback=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19,subdomains:'abc'
+    }).addTo(map);
+    carto.remove();
+    ui.status.textContent='Резервная карта OpenStreetMap';
+  });
+  midnightLayer=L.polyline([[-80,0],[80,0]],{color:'#409cff',weight:3,opacity:0,className:'midnight-line',interactive:false}).addTo(map);
+}
 function addMapData(geo){geoLayer=L.geoJSON(geo,{style:styleFor,onEachFeature:(feature,layer)=>{const iso=isoForFeature(feature.properties);const c=countryFeatureByIso.get(iso);if(c){layer.on({click:()=>selectCountry(c,true),mouseover:e=>{if(!selected||selected.iso!==iso)e.target.setStyle({weight:1.5,color:'#d7eaff',fillOpacity:.52})},mouseout:e=>{if(!selected||selected.iso!==iso)e.target.setStyle(styleFor(feature))}});layer.bindTooltip(()=>displayName(c),{sticky:true,direction:'top'})}}}).addTo(map);
   capitalLayer=L.layerGroup();for(const c of countries){if(!c.isCapitalCoord||!c.coords||!Number.isFinite(c.coords[0])||!Number.isFinite(c.coords[1]))continue;const marker=L.circleMarker([c.coords[1],c.coords[0]],{radius:2.5,color:'#c0e1ff',weight:1,fillColor:'#53a9ff',fillOpacity:.96,opacity:.95});marker.bindTooltip(`${c.capital||displayName(c)} · ${displayName(c)}`,{direction:'top'});marker.on('click',()=>selectCountry(c,true));marker.addTo(capitalLayer);c.capitalMarker=marker}capitalLayer.addTo(map);}
 // Detailed 1:10m Natural Earth Crimea polygon. We use the geometry only and style it as Ukraine.
@@ -280,80 +267,6 @@ function getMusicQuery(country){
   const local=iso==='UA'?'українські новорічні хіти':(terms[lang]||terms.en);
   return {term:`${name} ${local}`};
 }
-// YouTube Data API v3: real searchable catalogue, then playback in the official iframe player.
-const DEFAULT_YOUTUBE_API_KEY = 'AIzaSyCcvuc23mbVXG5p5O7A8ZTjzxmXAo2m0S8';
-let youtubeApiKey = localStorage.getItem('nyw-youtube-api-key') || DEFAULT_YOUTUBE_API_KEY;
-let activeVideoId = '';
-const MUSIC_SERVICES={
-  youtube:{label:'YouTube',url:q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`},
-  youtubeMusic:{label:'YouTube Music',url:q=>`https://music.youtube.com/search?q=${encodeURIComponent(q)}`},
-  spotify:{label:'Spotify',url:q=>`https://open.spotify.com/search/${encodeURIComponent(q)}`},
-  soundcloud:{label:'SoundCloud',url:q=>`https://soundcloud.com/search/sounds?q=${encodeURIComponent(q)}`},
-  deezer:{label:'Deezer',url:q=>`https://www.deezer.com/search/${encodeURIComponent(q)}`}
-};
-function selectedMusicService(){return MUSIC_SERVICES[ui.musicSource.value]||MUSIC_SERVICES.youtube;}
-function listenLabel(service){return currentLang==='uk'?`▶ Слухати в ${service}`:currentLang==='en'?`▶ Listen on ${service}`:`▶ Слушать в ${service}`;}
-function musicSearchText(track){return track?`${track.title} ${track.artist}`:getMusicQuery(selected||{}).term;}
-function playYouTubeTrack(track){
-  if(!track?.videoId)return;
-  activeVideoId=track.videoId;
-  const wrap=$('youtubePlayerWrap');wrap.style.display='block';
-  $('audioTrackLabel').textContent=`${track.title} — ${track.artist}`;$('youtubePlayer').innerHTML=`<iframe title="YouTube audio controls" width="100%" height="92" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(track.videoId)}?autoplay=1&rel=0&playsinline=1&controls=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="display:block;border:0;height:92px"></iframe>`;
-  ui.musicProviderNote.textContent=`Сейчас воспроизводится: ${track.title} — ${track.artist}. Полная длительность и перемотка доступны в плеере YouTube.`;
-  document.querySelectorAll('.track-card').forEach(c=>c.classList.toggle('active',c.dataset.videoId===track.videoId));
-}
-function openMusicService(track,serviceKey=ui.musicSource.value){
-  const service=MUSIC_SERVICES[serviceKey]||MUSIC_SERVICES.youtube;
-  if(serviceKey==='youtube'&&track?.videoId){playYouTubeTrack(track);return;}
-  const query=musicSearchText(track);
-  const opened=window.open(service.url(query),'_blank','noopener,noreferrer');
-  if(!opened){ui.musicProviderNote.textContent=`Разреши всплывающие окна, чтобы открыть ${service.label}.`;return;}
-  ui.musicProviderNote.textContent=`Открыт поиск «${track?.title||query}» в ${service.label}.`;
-}
-async function searchYouTubeApi(query,limit=24){
-  if(!youtubeApiKey)throw new Error('YouTube API key не настроен в этой сборке.');
-  const url=new URL('https://www.googleapis.com/youtube/v3/search');
-  url.search=new URLSearchParams({part:'snippet',q:query,type:'video',videoEmbeddable:'true',videoSyndicated:'true',maxResults:String(limit),order:'relevance',safeSearch:'strict',key:youtubeApiKey}).toString();
-  const response=await fetch(url);
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error?.message||`YouTube API error ${response.status}`);
-  return (data.items||[]).filter(x=>x.id?.videoId).map(x=>({videoId:x.id.videoId,title:x.snippet?.title||'Без названия',artist:x.snippet?.channelTitle||'YouTube',art:x.snippet?.thumbnails?.medium?.url||x.snippet?.thumbnails?.default?.url||''}));
-}
-async function loadPlaylist(country){
-  if(!country)return;
-  const req=++playlistRequest;
-  ui.playlist.innerHTML='<div class="empty-playlist">Ищем песни через YouTube API…</div>';
-  ui.playlistDesc.textContent=`${displayName(country)} · ${country.capital||'—'} · ${country.zone}`;
-  const q=getMusicQuery(country);
-  try{
-    tracks=await searchYouTubeApi(`${q.term} full song official audio`,24);
-    if(req!==playlistRequest)return;
-    renderPlaylist();
-    ui.musicProviderNote.textContent=tracks.length?`YouTube API вернул ${tracks.length} результатов. Нажми на композицию для воспроизведения здесь.`:'По этому запросу ничего не найдено.';
-  }catch(e){
-    if(req!==playlistRequest)return;
-    tracks=[];ui.playlist.innerHTML='';
-    const msg=document.createElement('div');msg.className='empty-playlist';msg.textContent=e.message;
-    ui.playlist.append(msg);
-    ui.musicProviderNote.textContent='Не удалось загрузить каталог через YouTube API. Проверь подключение и ограничения API-ключа.';
-  }
-}
-function renderPlaylist(){
-  ui.playlist.innerHTML='';
-  tracks.slice(0,24).forEach(track=>{
-    const card=document.createElement('div');card.className='track-card';card.dataset.videoId=track.videoId;
-    const vinyl=document.createElement('div');vinyl.className='vinyl';
-    if(track.art){const img=document.createElement('img');img.className='cover';img.alt='Обложка';img.loading='lazy';img.src=track.art;img.onerror=()=>{img.style.opacity='.15'};vinyl.append(img);}
-    const name=document.createElement('div');name.className='track-name';name.textContent=track.title;
-    const artist=document.createElement('div');artist.className='track-artist';artist.textContent=track.artist;
-    const actions=document.createElement('div');actions.className='track-actions';
-    const playBtn=document.createElement('button');playBtn.type='button';playBtn.className='listen-btn';playBtn.textContent='▶ Играть';playBtn.addEventListener('click',e=>{e.stopPropagation();playYouTubeTrack(track)});
-    const spotifyBtn=document.createElement('button');spotifyBtn.type='button';spotifyBtn.className='service-mini-btn';spotifyBtn.textContent='Spotify';spotifyBtn.addEventListener('click',e=>{e.stopPropagation();openMusicService(track,'spotify')});
-    actions.append(playBtn,spotifyBtn);card.append(vinyl,name,artist,actions);
-    card.addEventListener('click',()=>playYouTubeTrack(track));ui.playlist.append(card);
-  });
-  if(!tracks.length)ui.playlist.innerHTML='<div class="empty-playlist">Выбери страну, чтобы подобрать музыку 🎆</div>';
-}
 function initEvents(){
   ui.search.addEventListener('input',()=>showSearchResults(ui.search.value));
   ui.search.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=ui.results.querySelector('.result');if(first)first.click()}if(e.key==='Escape')ui.results.classList.remove('show')});
@@ -361,16 +274,6 @@ function initEvents(){
   ui.setHome.addEventListener('click',setHomeCountry);
   $('resetViewBtn').addEventListener('click',()=>map.flyTo([19,6],2,{duration:1}));
   $('homeViewBtn').addEventListener('click',()=>{const c=countryByIso.get(homeIso);if(c)selectCountry(c,true)});
-  $('refreshMusicBtn').addEventListener('click',()=>selected&&loadPlaylist(selected));
-  $('youtubeApiKey').value='';
-  $('saveYoutubeKey').addEventListener('click',()=>{youtubeApiKey=$('youtubeApiKey').value.trim();localStorage.setItem('nyw-youtube-api-key',youtubeApiKey);ui.musicProviderNote.textContent=youtubeApiKey?'Ключ сохранён в этом браузере. Обнови каталог.':'Ключ очищен.';if(selected&&youtubeApiKey)loadPlaylist(selected);});
-  const savedSource=localStorage.getItem('nyw-music-source');
-  if(savedSource&&MUSIC_SERVICES[savedSource])ui.musicSource.value=savedSource;
-  ui.musicSource.addEventListener('change',()=>{
-    localStorage.setItem('nyw-music-source',ui.musicSource.value);
-    ui.musicProviderNote.textContent=currentLang==='uk'?`Обрано ${selectedMusicService().label}. Натисни «Слухати» біля пісні, щоб відкрити повну версію.`:currentLang==='en'?`${selectedMusicService().label} selected. Press Listen on a track to open its full version.`:`Выбран ${selectedMusicService().label}. Нажми «Слушать» у песни, чтобы открыть полную версию в сервисе.`;
-    renderPlaylist();
-  });
   ui.countryCollapseBtn.addEventListener('click',()=>{ui.countryDetails.hidden=!ui.countryDetails.hidden;ui.countryCollapseBtn.setAttribute('aria-expanded',String(!ui.countryDetails.hidden));ui.countryCollapseBtn.textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse')});
   ui.multiZoneToggle.checked=multiZonesEnabled;
   ui.multiZoneToggle.addEventListener('change',()=>{multiZonesEnabled=ui.multiZoneToggle.checked;localStorage.setItem('nyw-multi-zones',multiZonesEnabled?'1':'0');renderMultiZoneList(new Date())});

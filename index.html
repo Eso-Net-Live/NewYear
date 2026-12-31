@@ -130,8 +130,31 @@ async function fetchJsonReliable(url, mirrorUrl, label){
 
 const $ = id => document.getElementById(id);
 const ui = {
-  greenCount:$('greenCount'), yellowCount:$('yellowCount'), redCount:$('redCount'), utcClock:$('utcClock'), utcDate:$('utcDate'),, results:$('searchResults'), status:$('mapStatus'), loading:$('loading'), loadingText:$('loadingText'),
-  countryName:$('countryName'), capitalName:$('capitalName'), countryCode:$('countryCode'), timezonePill:$('timezonePill'), offsetPill:$('offsetPill'), localClock:$('localClock'), countryCountdown:$('countryCountdown'), countryStatus:$('countryStatus'), statusBullet:$('statusBullet'), setHome:$('setHomeBtn'), homeCountryLabel:$('homeCountryLabel'), countryPanelTitle:$('countryPanelTitle'), countryFootnote:$('countryFootnote'), countryDetails:$('countryDetails'), countryCollapseBtn:$('countryCollapseBtn'), multiZoneToggle:$('multiZoneToggle'), multiZoneList:$('multiZoneList')
+  greenCount: $('greenCount'),
+  yellowCount: $('yellowCount'),
+  redCount: $('redCount'),
+  utcClock: $('utcClock'),
+  utcDate: $('utcDate'),
+  status: $('mapStatus'),
+  loading: $('loading'),
+  loadingText: $('loadingText'),
+  countryName: $('countryName'),
+  capitalName: $('capitalName'),
+  countryCode: $('countryCode'),
+  timezonePill: $('timezonePill'),
+  offsetPill: $('offsetPill'),
+  localClock: $('localClock'),
+  countryCountdown: $('countryCountdown'),
+  countryStatus: $('countryStatus'),
+  statusBullet: $('statusBullet'),
+  setHome: $('setHomeBtn'),
+  homeCountryLabel: $('homeCountryLabel'),
+  countryPanelTitle: $('countryPanelTitle'),
+  countryFootnote: $('countryFootnote'),
+  countryDetails: $('countryDetails'),
+  countryCollapseBtn: $('countryCollapseBtn'),
+  multiZoneToggle: $('multiZoneToggle'),
+  multiZoneList: $('multiZoneList')
 };
 const i18n = {
   ru:{my:'Моя страна',world:'Весь мир',search:'Найти страну…',selected:'Выбранная страна',choose:'Выбери страну',capital:'Столица',timezone:'Часовой пояс',local:'Местное время',until:'До Нового года',set:'☆ Установить как мою страну',isHome:'Это твоя страна',homeNone:'Моя страна не выбрана',red:'Новый год впереди',yellow:'Наступит в течение часа',green:'Новый год уже наступил',wait:'Ещё не наступил',soon:'Скоро Новый год!',arrived:'С Новым годом! 🎉',playlist:'Новогодний плейлист',desc:'Музыка для встречи Нового года',update:'Обновить',
@@ -208,7 +231,7 @@ function selectCountry(country,zoom=true){if(!country)return;selected=country;co
   if(zoom&&country.coords){const lat=country.coords[1],lon=country.coords[0];map.flyTo([lat,lon],Math.max(map.getZoom(),4.2),{duration:1.15});if(country.capitalMarker)country.capitalMarker.openTooltip()} 
   if(!home&&homeIso)ui.homeCountryLabel.textContent=`★ ${t('homeNone')}: ${displayName(countryByIso.get(homeIso))||homeIso}`;
 }
-function applyLanguage(lang){currentLang=i18n[lang]?lang:'en';document.documentElement.lang=currentLang;ui.search.placeholder=t('search');$('homeViewBtn').textContent='⌂ '+t('my');$('resetViewBtn').textContent='◎ '+t('world');$('countryPanelTitle').textContent=t('selected');$('multiZoneToggleText').textContent=t('multiToggle');$('countryCollapseBtn').textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse');if(selected){ui.countryName.textContent=displayName(selected);ui.capitalName.textContent=`${t('capital')}: ${selected.capital||'—'}`;ui.timezonePill.textContent=`${t('timezone')}: ${selected.zone||'Etc/UTC'}`;ui.setHome.textContent=homeIso===selected.iso?t('isHome'):t('set');ui.setHome.disabled=homeIso===selected.iso;}if(homeIso)ui.homeCountryLabel.textContent=`★ ${displayName(countryByIso.get(homeIso))||homeIso}`;else ui.homeCountryLabel.textContent=t('homeNone')}
+function applyLanguage(lang){currentLang=i18n[lang]?lang:'en';document.documentElement.lang=currentLang;$('homeViewBtn').textContent='⌂ '+t('my');$('resetViewBtn').textContent='◎ '+t('world');$('countryPanelTitle').textContent=t('selected');$('multiZoneToggleText').textContent=t('multiToggle');$('countryCollapseBtn').textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse');if(selected){ui.countryName.textContent=displayName(selected);ui.capitalName.textContent=`${t('capital')}: ${selected.capital||'—'}`;ui.timezonePill.textContent=`${t('timezone')}: ${selected.zone||'Etc/UTC'}`;ui.setHome.textContent=homeIso===selected.iso?t('isHome'):t('set');ui.setHome.disabled=homeIso===selected.iso;}if(homeIso)ui.homeCountryLabel.textContent=`★ ${displayName(countryByIso.get(homeIso))||homeIso}`;else ui.homeCountryLabel.textContent=t('homeNone')}
 function setHomeCountry(){if(!selected)return;homeIso=selected.iso;localStorage.setItem('nyw-home-country',homeIso);applyLanguage(chooseLanguage(selected));selectCountry(selected,false);}
 function showSearchResults(query){const q=normalize(query);ui.results.innerHTML='';if(!q){ui.results.classList.remove('show');return}const rawQuery=String(query||'').trim().toLocaleLowerCase();const isCrimeaQuery=(q==='crimea'||/^(крым|крим|кримський півострів|крымский полуостров)$/.test(rawQuery));const ukraine=countryByIso.get('UKR')||countries.find(c=>c.info?.cca2==='UA');const hits=(isCrimeaQuery&&ukraine?[ukraine,...countries.filter(c=>c!==ukraine&&normalize(c.name+' '+displayName(c)+' '+(c.info?.cca2||'')).includes(q))]:countries.filter(c=>normalize(c.name+' '+displayName(c)+' '+(c.info?.cca2||'')).includes(q))).slice(0,12);for(const c of hits){const el=document.createElement('div');el.className='result';const n=document.createElement('span');n.textContent=displayName(c);const z=document.createElement('small');z.textContent=c.zone||'';el.append(n,z);el.addEventListener('click',()=>{ui.results.classList.remove('show');ui.search.value=displayName(c);selectCountry(c,true)});ui.results.append(el)}ui.results.classList.toggle('show',hits.length>0)}
 function updateWorld(now=new Date(),styles=false){let green=0,yellow=0,red=0;for(const c of countries){const state=getCountryClock(c,now).state;if(state==='green')green++;else if(state==='yellow')yellow++;else red++}ui.greenCount.textContent=green;ui.yellowCount.textContent=yellow;ui.redCount.textContent=red;const utcParts=getParts(now,'Etc/UTC');ui.utcClock.textContent=formatLocal(utcParts);ui.utcDate.textContent=`${String(utcParts.day).padStart(2,'0')}.${String(utcParts.month).padStart(2,'0')}.${utcParts.year}`;if(selected){const c=getCountryClock(selected,now);ui.localClock.textContent=formatLocal(c.parts);ui.offsetPill.textContent=offsetString(c.offset);ui.countryCountdown.textContent=c.state==='green'?'00:00:00:00':formatCountdown(c.diff);ui.statusBullet.className='status-bullet '+c.state;ui.countryStatus.textContent=c.state==='green'?t('arrived'):c.state==='yellow'?t('soon'):t('wait')}
@@ -274,15 +297,30 @@ function getMusicQuery(country){
   return {term:`${name} ${local}`};
 }
 function initEvents(){
-  ui.search.addEventListener('input',()=>showSearchResults(ui.search.value));
-  ui.search.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=ui.results.querySelector('.result');if(first)first.click()}if(e.key==='Escape')ui.results.classList.remove('show')});
-  document.addEventListener('click',e=>{if(!e.target.closest('.search-box'))ui.results.classList.remove('show')});
-  ui.setHome.addEventListener('click',setHomeCountry);
-  $('resetViewBtn').addEventListener('click',()=>map.flyTo([19,6],2,{duration:1}));
-  $('homeViewBtn').addEventListener('click',()=>{const c=countryByIso.get(homeIso);if(c)selectCountry(c,true)});
-  ui.countryCollapseBtn.addEventListener('click',()=>{ui.countryDetails.hidden=!ui.countryDetails.hidden;ui.countryCollapseBtn.setAttribute('aria-expanded',String(!ui.countryDetails.hidden));ui.countryCollapseBtn.textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse')});
-  ui.multiZoneToggle.checked=multiZonesEnabled;
-  ui.multiZoneToggle.addEventListener('change',()=>{multiZonesEnabled=ui.multiZoneToggle.checked;localStorage.setItem('nyw-multi-zones',multiZonesEnabled?'1':'0');renderMultiZoneList(new Date())});
+  if(ui.setHome) ui.setHome.addEventListener('click',setHomeCountry);
+
+  const resetViewBtn=$('resetViewBtn');
+  if(resetViewBtn) resetViewBtn.addEventListener('click',()=>map.flyTo([19,6],2,{duration:1}));
+
+  const homeViewBtn=$('homeViewBtn');
+  if(homeViewBtn) homeViewBtn.addEventListener('click',()=>{const c=countryByIso.get(homeIso);if(c)selectCountry(c,true)});
+
+  if(ui.countryCollapseBtn && ui.countryDetails){
+    ui.countryCollapseBtn.addEventListener('click',()=>{
+      ui.countryDetails.hidden=!ui.countryDetails.hidden;
+      ui.countryCollapseBtn.setAttribute('aria-expanded',String(!ui.countryDetails.hidden));
+      ui.countryCollapseBtn.textContent=(ui.countryDetails.hidden?'+ ':'− ')+t(ui.countryDetails.hidden?'expand':'collapse');
+    });
+  }
+
+  if(ui.multiZoneToggle){
+    ui.multiZoneToggle.checked=multiZonesEnabled;
+    ui.multiZoneToggle.addEventListener('change',()=>{
+      multiZonesEnabled=ui.multiZoneToggle.checked;
+      localStorage.setItem('nyw-multi-zones',multiZonesEnabled?'1':'0');
+      renderMultiZoneList(new Date());
+    });
+  }
 }
 async function init(){setupMap();initEvents();try{setLoading('Загружаем географию стран и координаты столиц…');const [geo,capitals,infos,crimeaGeo]=await Promise.all([fetchJsonReliable(GEO_URL,'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries.geojson','Границы стран'),fetchJsonReliable(CAPITALS_URL,'https://cdn.jsdelivr.net/gh/Stefie/geojson-world@master/capitals.geojson','Столицы'),fetchJsonReliable(COUNTRY_INFO_URL,'https://cdn.jsdelivr.net/gh/mledoze/countries@master/countries.json','Сведения о странах').catch(()=>[]),fetchJsonReliable(CRIMEA_GEO_URL,'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_10m_admin_0_disputed_areas.geojson','Геометрия Крыма').catch(()=>null)]);buildCountryObjects(geo,capitals,infos);countryByIso=new Map(countries.map(c=>[c.iso,c]));addMapData(geo);addCrimeaUkrainianOverlay(crimeaGeo);ui.status.textContent=`Загружено ${countries.length} стран и территорий`;
     if(homeIso&&!countryByIso.has(homeIso)){homeIso=null;localStorage.removeItem('nyw-home-country')}if(homeIso){const h=countryByIso.get(homeIso);applyLanguage(chooseLanguage(h));selectCountry(h,false)}else{applyLanguage('ru');if(countries.length){ui.countryName.textContent='Выбери страну';ui.capitalName.textContent='Столица: —';}}
